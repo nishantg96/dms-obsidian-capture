@@ -5,6 +5,7 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 // Bar pill showing today's open task count, with a popout listing the
 // day's notes and tasks. Reads the same daily note the daemon writes.
@@ -223,7 +224,7 @@ PluginComponent {
         Row {
             spacing: Theme.spacingXS
 
-            DankIcon {
+            DIcon {
                 name: "edit_note"
                 size: Theme.iconSizeSmall
                 color: root.openCount > 0 ? Theme.primary : Theme.surfaceText
@@ -243,7 +244,7 @@ PluginComponent {
         Column {
             spacing: 0
 
-            DankIcon {
+            DIcon {
                 name: "edit_note"
                 size: Theme.iconSizeSmall
                 color: root.openCount > 0 ? Theme.primary : Theme.surfaceText
@@ -327,7 +328,7 @@ PluginComponent {
                                 anchors.rightMargin: Theme.spacingXS
                                 spacing: Theme.spacingS
 
-                                DankIcon {
+                                DIcon {
                                     name: parent.parent.modelData.done ? "check_box" : "check_box_outline_blank"
                                     size: Theme.iconSizeSmall
                                     color: parent.parent.modelData.done ? Theme.surfaceVariantText : Theme.primary
@@ -376,7 +377,7 @@ PluginComponent {
                         height: Theme.spacingM
                     }
 
-                    DankTextField {
+                    DTextField {
                         id: quickAdd
                         width: parent.width
                         placeholderText: root.addAsTask ? "Add a task…" : "Add a note…"
@@ -387,9 +388,9 @@ PluginComponent {
                         }
                     }
 
-                    // DankToggle does not flip itself — it emits toggled(checked)
+                    // DToggle does not flip itself — it emits toggled(checked)
                     // and the caller owns the state.
-                    DankToggle {
+                    DToggle {
                         width: parent.width
                         text: "Add as task"
                         checked: root.addAsTask
