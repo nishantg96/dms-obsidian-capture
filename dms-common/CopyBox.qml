@@ -2,6 +2,7 @@ import QtQuick
 import qs.Common
 import qs.Widgets
 import qs.Services
+import qs.DCommon.Widgets
 
 Column {
     id: root
@@ -64,7 +65,7 @@ Column {
                 wrapMode: Text.Wrap
             }
 
-            DankButton {
+            DButton {
                 width: 24; height: 24
                 iconName: root.isCopied ? "check" : "content_copy"
                 backgroundColor: "transparent"
